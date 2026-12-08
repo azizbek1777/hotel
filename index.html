@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAND STAY | Luxury Global Hotel Reservations</title>
+  
+  <!-- Google Fonts: Cormorant Garamond for Luxury Serif & Plus Jakarta Sans for Modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Page Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-logo">GRAND STAY</span>
+      <div class="preloader-bar"><div class="preloader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       STICKY HEADER & NAVIGATION
+  ========================================================== -->
+  <header id="mainHeader" class="header">
+    <div class="container header-container">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-crown logo-icon"></i>
+        <span>GRAND STAY</span>
+      </a>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#hotels" class="nav-link">Hotels</a></li>
+          <li><a href="#destinations" class="nav-link">Destinations</a></li>
+          <li><a href="#offers" class="nav-link">Offers</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Mobile-only utility controls -->
+        <div class="mobile-nav-extras">
+          <button class="btn btn-outline-gold w-100" id="mobileAuthBtn">Login / Sign Up</button>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Favorites Counter -->
+        <button id="favoritesToggleBtn" class="icon-badge-btn" title="Saved Hotels" aria-label="Saved Hotels">
+          <i class="fa-regular fa-heart"></i>
+          <span id="favCountBadge" class="badge-count">0</span>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="select-wrapper">
+          <select id="languageSelector" class="header-select" aria-label="Select Language">
+            <option value="EN">EN</option>
+            <option value="FR">FR</option>
+            <option value="IT">IT</option>
+            <option value="JP">JP</option>
+          </select>
+        </div>
+
+        <!-- Currency Selector -->
+        <div class="select-wrapper">
+          <select id="currencySelector" class="header-select" aria-label="Select Currency">
+            <option value="USD" data-rate="1" data-symbol="$">USD ($)</option>
+            <option value="EUR" data-rate="0.92" data-symbol="€">EUR (€)</option>
+            <option value="GBP" data-rate="0.79" data-symbol="£">GBP (£)</option>
+            <option value="CHF" data-rate="0.88" data-symbol="CHF ">CHF</option>
+          </select>
+        </div>
+
+        <button id="authModalBtn" class="btn btn-gold-sm desktop-only">Login / Sign Up</button>
+
+        <button id="hamburgerBtn" class="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-eyebrow">CURATED FIVE-STAR SANCTUARIES</span>
+      <h1 class="hero-title">Discover Your Perfect Stay</h1>
+      <p class="hero-subtitle">Experience Luxury. Explore the World.</p>
+
+      <!-- Glassmorphism Search Widget -->
+      <form id="heroSearchForm" class="hero-search-bar glass-panel" novalidate>
+        <div class="search-field">
+          <label for="heroDestination"><i class="fa-solid fa-location-dot"></i> Destination</label>
+          <input type="text" id="heroDestination" placeholder="City, country, or resort..." autocomplete="off" />
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="heroCheckIn"><i class="fa-regular fa-calendar"></i> Check-in</label>
+          <input type="date" id="heroCheckIn" required />
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="heroCheckOut"><i class="fa-regular fa-calendar-check"></i> Check-out</label>
+          <input type="date" id="heroCheckOut" required />
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="heroGuests"><i class="fa-solid fa-user-group"></i> Guests</label>
+          <select id="heroGuests">
+            <option value="1">1 Adult</option>
+            <option value="2" selected>2 Adults</option>
+            <option value="3">2 Adults, 1 Child</option>
+            <option value="4">4 Guests (Suite)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-gold hero-submit-btn">
+          <i class="fa-solid fa-magnifying-glass"></i> Search Hotels
+        </button>
+      </form>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>20</strong>
+          <span>Iconic Properties</span>
+        </div>
+        <div class="stat-item">
+          <strong>4.86★</strong>
+          <span>Guest Satisfaction</span>
+        </div>
+        <div class="stat-item">
+          <strong>24/7</strong>
+          <span>Private Concierge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TOP RATED HOTELS CAROUSEL (ALL 20 SORTED BY RATING)
+  ========================================================== -->
+  <section class="section section-dark-alt" id="topRatedSection">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag">RANKED BY GUEST EXCELLENCE</span>
+          <h2 class="section-title">Top Rated Hotels</h2>
+          <p class="section-desc">Automatically ranked from highest to lowest guest score across all 20 flagship properties. <em>(Demonstration data)</em></p>
+        </div>
+        <div class="carousel-controls">
+          <button id="carouselPrevBtn" class="carousel-arrow" aria-label="Previous Slide">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button id="carouselNextBtn" class="carousel-arrow" aria-label="Next Slide">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carousel Viewport -->
+      <div id="carouselViewport" class="carousel-viewport">
+        <div id="carouselTrack" class="carousel-track">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+
+      <!-- Pagination Dots -->
+      <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Carousel Pagination"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ALL HOTELS CATALOGUE WITH FILTERING & SORTING
+  ========================================================== -->
+  <section class="section" id="hotels">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">THE GLOBAL COLLECTION</span>
+        <h2 class="section-title">Explore All 20 Luxury Sanctuaries</h2>
+        <p class="section-desc">Filter by destination, nightly rate, star classification, or guest score. All rates, ratings, and reviews shown are demonstration data.</p>
+      </div>
+
+      <!-- Filter & Search Control Panel -->
+      <div class="filter-bar glass-panel">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="filterHotelName">Hotel Name</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-hotel"></i>
+              <input type="text" id="filterHotelName" placeholder="Search by hotel name..." />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterDestination">Destination</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-earth-americas"></i>
+              <input type="text" id="filterDestination" placeholder="City or country..." />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterMaxPrice">Max Price / Night: <span id="priceRangeLabel" class="gold-text">$2,500</span></label>
+            <input type="range" id="filterMaxPrice" min="400" max="2500" step="50" value="2500" class="range-slider" />
+          </div>
+
+          <div class="filter-group">
+            <label for="filterMinRating">Minimum Rating</label>
+            <select id="filterMinRating">
+              <option value="0">All Ratings (4.5+)</option>
+              <option value="4.7">4.7 & Above</option>
+              <option value="4.8">4.8 & Above</option>
+              <option value="4.9">4.9 & Above</option>
+              <option value="5.0">5.0 Perfection Only</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterStars">Star Classification</label>
+            <select id="filterStars">
+              <option value="all">All Star Ratings</option>
+              <option value="5">5 Stars Only</option>
+              <option value="4">4.5 / Boutique Luxury</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortHotels">Sort By</label>
+            <select id="sortHotels">
+              <option value="rating-desc">Highest Rating First</option>
+              <option value="price-asc">Lowest Price First</option>
+              <option value="price-desc">Highest Price First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <span id="resultsCountText" class="results-counter">Showing 20 of 20 properties</span>
+          <div class="filter-footer-actions">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filterFavoritesOnly" />
+              <span><i class="fa-solid fa-heart"></i> Saved Favorites Only</span>
+            </label>
+            <button type="button" id="resetFiltersBtn" class="btn btn-text-gold">
+              <i class="fa-solid fa-rotate-left"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotels Grid -->
+      <div id="hotelsGrid" class="hotels-grid">
+        <!-- Skeleton loaders shown initially, replaced by 20 hotel cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       POPULAR DESTINATIONS
+  ========================================================== -->
+  <section class="section section-dark-alt" id="destinations">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">ICONIC REGIONS</span>
+        <h2 class="section-title">Popular Destinations</h2>
+        <p class="section-desc">Select a destination to immediately filter our portfolio.</p>
+      </div>
+
+      <div class="destinations-grid">
+        <article class="destination-card" data-destination="Switzerland">
+          <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80" alt="Swiss Alps" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="dest-count">2 Sanctuaries</span>
+            <h3>Swiss Alps, Switzerland</h3>
+            <p>Private thermal spas & alpine peaks</p>
+          </div>
+        </article>
+
+        <article class="destination-card" data-destination="Italy">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80" alt="Amalfi & Lake Como" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="dest-count">2 Sanctuaries</span>
+            <h3>Lake Como & Amalfi, Italy</h3>
+            <p>Cliffside palazzos & Mediterranean yachts</p>
+          </div>
+        </article>
+
+        <article class="destination-card" data-destination="Japan">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Kyoto & Tokyo" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="dest-count">2 Sanctuaries</span>
+            <h3>Kyoto & Tokyo, Japan</h3>
+            <p>Zen ryokan heritage & skyline penthouses</p>
+          </div>
+        </article>
+
+        <article class="destination-card" data-destination="Maldives">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" alt="Baa Atoll Maldives" loading="lazy" />
+          <div class="destination-overlay">
+            <span class="dest-count">1 Sanctuary</span>
+            <h3>Baa Atoll, Maldives</h3>
+            <p>Overwater villas & private coral lagoons</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EXCLUSIVE OFFERS
+  ========================================================== -->
+  <section class="section" id="offers">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">PRIVILEGED ACCESS</span>
+        <h2 class="section-title">Exclusive Offers</h2>
+        <p class="section-desc">Complimentary enhancements curated exclusively for GRAND STAY members.</p>
+      </div>
+
+      <div class="offers-grid">
+        <div class="offer-card glass-panel">
+          <div class="offer-badge">SAVE 20%</div>
+          <h3>The Extended Sanctuary</h3>
+          <p>Stay 4 nights or more at any European or Asian flagship property and enjoy your 4th night complimentary, plus daily champagne breakfast.</p>
+          <div class="offer-meta">
+            <span><i class="fa-regular fa-clock"></i> Valid through Dec 2026</span>
+            <button class="btn btn-outline-gold btn-sm apply-offer-btn" data-offer="EXTENDED20">Claim Offer</button>
+          </div>
+        </div>
+
+        <div class="offer-card glass-panel">
+          <div class="offer-badge">VIP TRANSFER</div>
+          <h3>Private Jet & Chauffeur Arrival</h3>
+          <p>Receive complimentary Maybach airport transfers and a $250 private spa credit when booking a Penthouse or Overwater Villa.</p>
+          <div class="offer-meta">
+            <span><i class="fa-solid fa-gem"></i> Suites & Villas Only</span>
+            <button class="btn btn-outline-gold btn-sm apply-offer-btn" data-offer="VIPARRIVAL">Claim Offer</button>
+          </div>
+        </div>
+
+        <div class="offer-card glass-panel">
+          <div class="offer-badge">WELLNESS</div>
+          <h3>Alpine & Coastal Retreat</h3>
+          <p>Includes private hydrotherapy circuit access, guided sunrise meditation, and a bespoke tasting menu for two.</p>
+          <div class="offer-meta">
+            <span><i class="fa-solid fa-spa"></i> All Resort Properties</span>
+            <button class="btn btn-outline-gold btn-sm apply-offer-btn" data-offer="WELLNESS26">Claim Offer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHY CHOOSE US
+  ========================================================== -->
+  <section class="section section-dark-alt" id="about">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">THE GRAND STAY STANDARD</span>
+        <h2 class="section-title">Why Discerning Travelers Choose Us</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>Hand-Inspected 5-Star Portfolio</h3>
+          <p>Every property undergoes an anonymous 140-point architectural, culinary, and service audit annually.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Best Direct Rate Guarantee</h3>
+          <p>Enjoy preferred partner rates with zero hidden booking fees and flexible cancellation up to 48 hours prior.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa-solid fa-bell-concierge"></i></div>
+          <h3>24/7 Dedicated Lifestyle Concierge</h3>
+          <p>From Michelin dining reservations to private yacht charters, your personal attaché handles every detail.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa-solid fa-key"></i></div>
+          <h3>Complimentary Suite Upgrades</h3>
+          <p>Priority room category upgrades upon arrival and guaranteed late checkout until 4:00 PM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CUSTOMER TESTIMONIALS
+  ========================================================== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">GUEST REFLECTIONS</span>
+        <h2 class="section-title">Stories From Around The World</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card glass-panel">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The Aurelia Palace in Lake Como exceeded every expectation. GRAND STAY arranged a private Riva boat transfer directly to the hotel dock."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">EV</div>
+            <div>
+              <strong>Elena Vance</strong>
+              <span>Zurich, Switzerland • Verified Stay</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card glass-panel">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Seamless booking experience from start to finish. Our overwater sanctuary in the Maldives came with a complimentary sunset dinner."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <strong>Marcus Rothschild</strong>
+              <span>London, United Kingdom • Verified Stay</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card glass-panel">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The curation is unmatched. Instead of sifting through thousands of mediocre listings, every single hotel on GRAND STAY is a masterpiece."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SC</div>
+            <div>
+              <strong>Sophia Chen</strong>
+              <span>Singapore • Verified Stay</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NEWSLETTER SUBSCRIPTION
+  ========================================================== -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-box glass-panel">
+        <div class="newsletter-text">
+          <span class="section-tag">PRIVATE DISPATCH</span>
+          <h2>Receive Invitations to Secret Openings & Private Rates</h2>
+          <p>Join 85,000+ global travelers receiving our monthly architectural travel journal.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <div class="newsletter-input-group">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </div>
+          <small id="newsletterError" class="form-error-msg"></small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PREMIUM FOOTER
+  ========================================================== -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <i class="fa-solid fa-crown logo-icon"></i>
+          <span>GRAND STAY</span>
+        </a>
+        <p>The world's premier digital concierge for five-star hotels, historic palazzos, and private island sanctuaries.</p>
+        <div class="social-links">
+          <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="#hotels">Europe & Mediterranean</a></li>
+          <li><a href="#hotels">Asia & Private Islands</a></li>
+          <li><a href="#hotels">North America & Aspen</a></li>
+          <li><a href="#hotels">Middle East & Desert Resorts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">Our Inspection Process</a></li>
+          <li><a href="#offers">Membership Privileges</a></li>
+          <li><a href="#testimonials">Guest Press & Reviews</a></li>
+          <li><a href="#contact">Private Aviation Partners</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>24/7 Global Desk</h4>
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-phone"></i> +41 44 580 29 00</li>
+          <li><i class="fa-solid fa-envelope"></i> concierge@grandstay.luxury</li>
+          <li><i class="fa-solid fa-location-dot"></i> Bahnhofstrasse 42, 8001 Zürich</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 GRAND STAY Luxury Hospitality Group. Demonstration dataset: all hotel names, rates, ratings, and reviews are illustrative samples.</p>
+        <div class="footer-legal">
+          <a href="#contact">Privacy Policy</a>
+          <a href="#contact">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       HOTEL DETAILS & BOOKING MODAL
+  ========================================================== -->
+  <div id="hotelDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <button class="modal-close-btn" id="closeDetailModal" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="hotelDetailContent" class="modal-body">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RESERVATION CHECKOUT MODAL
+  ========================================================== -->
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <button class="modal-close-btn" id="closeBookingModal" aria-label="Close Booking Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <span class="section-tag">INSTANT RESERVATION</span>
+        <h2 id="bookingHotelTitle" class="modal-title">Reserve Your Stay</h2>
+        <p id="bookingHotelMeta" class="modal-subtitle"></p>
+
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookFullName">Full Name *</label>
+              <input type="text" id="bookFullName" placeholder="e.g. Alexander Sterling" required />
+              <small class="field-error" id="errFullName"></small>
+            </div>
+            <div class="form-group">
+              <label for="bookEmail">Email Address *</label>
+              <input type="email" id="bookEmail" placeholder="name@domain.com" required />
+              <small class="field-error" id="errEmail"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookCheckIn">Check-in Date *</label>
+              <input type="date" id="bookCheckIn" required />
+              <small class="field-error" id="errCheckIn"></small>
+            </div>
+            <div class="form-group">
+              <label for="bookCheckOut">Check-out Date *</label>
+              <input type="date" id="bookCheckOut" required />
+              <small class="field-error" id="errCheckOut"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookRoomType">Suite / Room Selection *</label>
+              <select id="bookRoomType"></select>
+            </div>
+            <div class="form-group">
+              <label for="bookGuests">Number of Guests *</label>
+              <select id="bookGuests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bookRequests">Special Requests (Optional)</label>
+            <textarea id="bookRequests" rows="2" placeholder="Chauffeur pickup, dietary preferences, celebration notes..."></textarea>
+          </div>
+
+          <div class="booking-summary-box">
+            <div class="summary-row">
+              <span>Duration</span>
+              <strong id="summaryNights">1 Night</strong>
+            </div>
+            <div class="summary-row">
+              <span>Nightly Rate</span>
+              <strong id="summaryNightly">$0</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Estimated Total (incl. taxes)</span>
+              <strong id="summaryTotal" class="gold-text">$0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold w-100">Confirm Luxury Reservation</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOGIN / SIGN UP MODAL
+  ========================================================== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <button class="modal-close-btn" id="closeAuthModal" aria-label="Close Auth Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body">
+        <span class="section-tag">MEMBER PORTAL</span>
+        <h2 class="modal-title">Welcome to GRAND STAY</h2>
+        <p class="modal-subtitle">Sign in to sync your saved sanctuaries and member privileges.</p>
+        <form id="authForm" class="booking-form">
+          <div class="form-group">
+            <label for="authEmail">Member Email</label>
+            <input type="email" id="authEmail" placeholder="member@grandstay.luxury" required />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-gold w-100">Access Private Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
